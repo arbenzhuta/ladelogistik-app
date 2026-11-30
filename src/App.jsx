@@ -8,6 +8,7 @@ import Transportliste from './components/Transportliste.jsx'
 import Auftragsjournal from './components/Auftragsjournal.jsx'
 import Produktionsplanung from './components/Produktionsplanung.jsx'
 import { SEED_AUFTRAEGE, migrateFromTransportliste, LEER_AUFTRAG } from './utils/auftraege.js'
+import { heuteISO } from './components/TableCells.jsx'
 
 let nextId = 10
 
@@ -38,7 +39,6 @@ export default function App() {
   // Fortlaufendes "Arbeitsdatum": neue Aufträge übernehmen dieses Datum. Wird
   // aktualisiert, sobald ein Datum gesetzt/geändert wird. Bleibt bis zur
   // nächsten Änderung bestehen; Standard = zuletzt genutztes oder heutiges Datum.
-  const heuteISO = () => new Date().toISOString().slice(0, 10)
   const [arbeitsDatum, setArbeitsDatum] = useState(() => {
     const stored = localStorage.getItem('arbeitsDatum')
     return stored || heuteISO()
