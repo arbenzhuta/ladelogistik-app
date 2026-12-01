@@ -142,7 +142,7 @@ export function DatumCell({ datum, onDatum, warn }) {
   const [editing, setEditing] = useState(false)
   if (editing) {
     return (
-      <td className="tl-nowrap">
+      <td className="tl-nowrap tl-editing">
         <DatumEditor datum={datum} onCommit={onDatum} onClose={() => setEditing(false)} />
       </td>
     )
@@ -154,23 +154,36 @@ export function DatumCell({ datum, onDatum, warn }) {
   )
 }
 
-// Datum + Uhrzeit in einer Zelle (Klick öffnet date/time-Felder).
-export function DatumZeitCell({ datum, zeit, onDatum, onZeit }) {
+// Datum + Uhrzeit in einer Zelle (wie Airtable "1.12.2026 07:04").
+// Gespeichert wird erst mit Enter / OK / Verlassen.
+export function DatumZeitCell({ datum, zeit, onCommit, warn }) {
   const [editing, setEditing] = useState(false)
+  const [d, setD] = useState('')
+  const [z, setZ] = useState('')
+  const start = () => { setD(datum || ''); setZ(zeit || ''); setEditing(true) }
+  const commit = () => {
+    setEditing(false)
+    const neu = {}
+    if (d !== (datum || '') && (d === '' || istGueltigesDatum(d))) neu.datum = d
+    if (z !== (zeit || '')) neu.zeit = z
+    if (Object.keys(neu).length) onCommit(neu)
+  }
+  const keys = (e) => { if (e.key === 'Enter') commit(); else if (e.key === 'Escape') setEditing(false) }
   if (editing) {
     return (
-      <td className="tl-nowrap">
-        <div className="tl-dt-edit">
-          <input type="date" value={datum || ''} onChange={(e) => onDatum(e.target.value)} />
-          {onZeit && <input type="time" value={zeit || ''} onChange={(e) => onZeit(e.target.value)} />}
-          <button className="btn btn-secondary btn-small" onClick={() => setEditing(false)}>OK</button>
-        </div>
+      <td className="tl-nowrap tl-editing">
+        <span className="tl-dt-edit" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) commit() }}>
+          <input type="date" autoFocus value={d} onChange={(e) => setD(e.target.value)} onKeyDown={keys} />
+          <input type="time" value={z} onChange={(e) => setZ(e.target.value)} onKeyDown={keys} />
+          <button className="btn btn-secondary btn-small" onMouseDown={(e) => e.preventDefault()} onClick={() => setD(heuteISO())}>Heute</button>
+          <button className="btn btn-primary btn-small" onMouseDown={(e) => e.preventDefault()} onClick={commit}>OK</button>
+        </span>
       </td>
     )
   }
   return (
-    <td className="tl-cell tl-nowrap" onClick={() => setEditing(true)} title="Klicken zum Bearbeiten">
-      {datum ? `${formatDatum(datum)}${zeit ? ` ${zeit}` : ''}` : <span className="tl-empty">–</span>}
+    <td className={`tl-cell tl-nowrap ${warn ? 'tl-warn' : ''}`} onClick={start} title={warn || 'Klicken zum Bearbeiten'}>
+      {datum ? `${formatDatum(datum)}${zeit ? `  ${zeit}` : ''}` : <span className="tl-empty">–</span>}
     </td>
   )
 }

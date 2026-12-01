@@ -1274,7 +1274,34 @@
 .gm-laden { color: #888; font-style: italic; }
 .gm-hint { font-size: 0.82rem; color: #888; margin: 0; }
 .gm-fehler { color: #b91c1c; font-size: 0.85rem; }
-.aj-table tr.tl-row > td:nth-child(7),
-.aj-table tr.tl-row > td:nth-child(10),
-.aj-table tr.tl-row > td:nth-child(14) { border-left: 2px solid #dfe3ea; }
-.aj-table tr.tl-row > td:nth-child(6) { min-width: 220px; }
+/* Auftragsjournal im Airtable-Stil: kompakte einzeilige Zeilen */
+.aj-table { border-collapse: collapse; font-size: 0.8rem; }
+.aj-table th, .aj-table td { padding: 5px 8px; }
+.aj-table tr.tl-row > td {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 160px; border-bottom: 1px solid #f0f1f4;
+}
+.aj-table tr.tl-row > td.tl-editing { overflow: visible; max-width: none; }
+.aj-table tr.tl-row > td:nth-child(4) { max-width: 150px; }
+.aj-table tr.tl-row > td:nth-child(5) { min-width: 200px; max-width: 280px; }
+.aj-table tr.tl-row > td:nth-child(n+8):nth-child(-n+9),
+.aj-table tr.tl-row > td:nth-child(n+12):nth-child(-n+19),
+.aj-table tr.tl-row > td:nth-child(n+21) { text-align: center; }
+.aj-table tr.aj-head-row th {
+  font-size: 0.68rem; font-weight: 500; color: #555; text-transform: none;
+  letter-spacing: 0; white-space: nowrap; background: #fff; border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+.aj-group-row td { padding: 22px 8px 4px; border: none; background: #fff; }
+.aj-group-label { font-size: 0.68rem; color: #666; margin-left: 22px; }
+.aj-group-head { display: flex; align-items: center; gap: 8px; }
+.aj-toggle { border: none; background: none; cursor: pointer; font-size: 0.8rem; color: #444; width: 14px; padding: 0; }
+.aj-group-date { font-weight: 700; cursor: pointer; }
+.aj-group-date:hover { text-decoration: underline; }
+.aj-group-count { color: #888; font-size: 0.8rem; }
+.aj-add-row td { border: none; padding: 6px 8px; }
+.aj-add { border: none; background: none; color: #555; cursor: pointer; font-size: 0.78rem; }
+.aj-add:hover { color: #1d4ed8; }
+.aj-del { border: none; background: none; color: #bbb; cursor: pointer; }
+.aj-del:hover { color: #dc2626; }
+.aj-footer { font-size: 0.75rem; color: #555; padding: 6px 4px; }
